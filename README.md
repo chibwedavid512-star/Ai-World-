@@ -18,3 +18,4 @@ This is a first installable-web-app starter with:
 
 ## Limitations and safety
 This starter does not connect to a real AI model. Character replies are prewritten prompts. Story history is stored in this browser on this device. Do not enter sensitive personal information. A real AI connection will require a secure backend; never put a private API key in browser JavaScript. Scripture references are study prompts, not claims of divine instruction. Read passages in context and seek trusted guidance for important decisions.
+Ai world project setup
