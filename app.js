@@ -91,3 +91,116 @@ worldsButton.onclick = () => {
 
   worldsPage();
 };
+
+// =================================
+// AI WORLD: WORLD CREATION SYSTEM
+// =================================
+
+state.worlds = state.worlds || [];
+
+const worldsButton = document.createElement('button');
+worldsButton.textContent = 'Worlds';
+worldsButton.dataset.mode = 'worlds';
+
+const navigation = document.querySelector('.tabs');
+navigation.appendChild(worldsButton);
+navigation.style.gridTemplateColumns = 'repeat(4, 1fr)';
+
+function worldsPage() {
+  app.innerHTML = `
+    <section class="card">
+      <small>WORLD CREATION SYSTEM</small>
+      <h2>Create your own world</h2>
+      <p class="muted">Choose a setting and give your world its own identity.</p>
+
+      <form id="worldForm">
+        <input id="worldName" maxlength="40"
+          placeholder="Enter world name" required>
+
+        <p>World type</p>
+        <select id="worldType"
+          style="width:100%;padding:12px;border-radius:12px">
+          <option>Realistic</option>
+          <option>Historical</option>
+          <option>Futuristic</option>
+        </select>
+
+        <p>Description</p>
+        <textarea id="worldDescription" maxlength="500"
+          rows="3" placeholder="Describe your world..."></textarea>
+
+        <button type="submit"
+          style="width:100%;margin-top:10px">
+          Create World
+        </button>
+      </form>
+
+      <hr>
+      <h3>Your Worlds</h3>
+      <div id="worldList"></div>
+    </section>
+  `;
+
+  const list = document.querySelector('#worldList');
+
+  function displayWorlds() {
+    list.innerHTML = '';
+
+    if (state.worlds.length === 0) {
+      list.textContent = 'No worlds created yet.';
+      return;
+    }
+
+    state.worlds.forEach(world => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const name = document.createElement('h3');
+      name.textContent = world.name;
+
+      const type = document.createElement('p');
+      type.textContent = 'Type: ' + world.type;
+
+      const description = document.createElement('p');
+      description.textContent =
+        world.description || 'No description provided.';
+
+      card.append(name, type, description);
+      list.appendChild(card);
+    });
+  }
+
+  displayWorlds();
+
+  document.querySelector('#worldForm').onsubmit = event => {
+    event.preventDefault();
+
+    const name = document.querySelector('#worldName').value.trim();
+
+    if (!name) return;
+
+    state.worlds.push({
+      name,
+      type: document.querySelector('#worldType').value,
+      description: document.querySelector('#worldDescription').value.trim(),
+      created: new Date().toISOString()
+    });
+
+    save();
+    worldsPage();
+  };
+}
+
+worldsButton.onclick = () => {
+  mode = 'worlds';
+
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.mode === 'worlds')
+    );
+  });
+
+  worldsPage();
+};
+
