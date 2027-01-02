@@ -203,4 +203,36 @@ worldsButton.onclick = () => {
 
   worldsPage();
 };
+// AI WORLD - WORLD CREATION SYSTEM
 
+const worlds = [];
+
+function createWorld(name, type, description) {
+    const world = {
+        id: Date.now(),
+        name: name,
+        type: type,
+        description: description,
+        characters: [],
+        createdAt: new Date()
+    };
+
+    worlds.push(world);
+
+    return world;
+}
+
+function getWorlds() {
+    return worlds;
+}
+
+function addCharacter(worldId, character) {
+    const world = worlds.find(w => w.id === worldId);
+
+    if (!world) {
+        return false;
+    }
+
+    world.characters.push(character);
+    return true;
+}
